@@ -15,13 +15,13 @@ runs:
   using: composite
   steps:
     id: Greetings
-    shell: bash
+    shell: shell
     run: chmod 755 ./greeting.sh && ./greeting.sh ${{ inputs.username }}
 
     id: generate random number
-    shell: bash
+    shell: shell
     run: echo $RANDOM >> $GITHUB_OUTPUT
 
     id: goodbye
-    shell: bash
-    run: chmod 755 ./goobye.sh && ./goobye.sh ${{ inputs.username }}
+    shell: shell
+    run: chmod 755 ./goodbye.sh && ./goodbye.sh ${{ inputs.username }}
