@@ -1,0 +1,27 @@
+name: Greeting Username
+description: Greet someone
+
+inputs:
+  username: # id of input
+    description: Who to greet
+    required: true
+
+outputs:
+  random-number: # id of output
+    description: The outputnumber
+
+
+runs:
+  using: composite
+  steps:
+    id: Greetings
+    shell: bash
+    run: chmod 755 ./greeting.sh && ./greeting.sh ${{ inputs.username }}
+
+    id: generate random number
+    shell: bash
+    run: echo $RANDOM >> $GITHUB_OUTPUT
+
+    id: goodbye
+    shell: bash
+    run: chmod 755 ./goobye.sh && ./goobye.sh ${{ inputs.username }}

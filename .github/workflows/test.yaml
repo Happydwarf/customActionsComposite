@@ -1,0 +1,17 @@
+name: "Exemple de workflow Composite"
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  greet-user:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Actions local
+      uses: ./
+      with :
+        username: Valentin
